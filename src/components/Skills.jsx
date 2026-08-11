@@ -59,7 +59,6 @@ const Skills = () => (
               <span className="tech-pill">SQLite</span>
               <span className="tech-pill">Playwright</span>
               <span className="tech-pill">Passmark</span>              
-              <span className="tech-pill">AWS Basics</span>
               <span className="tech-pill">Figma</span>
               <span className="tech-pill">Netlify</span>
               <span className="tech-pill">VS Code</span>
