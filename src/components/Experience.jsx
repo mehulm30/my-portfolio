@@ -1,6 +1,7 @@
 import React from 'react';
 
 const Experience = () => (
+
   <section id="experience" className="py-5">
     <div className="container">
       <div className="text-center mb-5" data-aos="fade-up">
@@ -9,21 +10,18 @@ const Experience = () => (
       </div>
 
       <div className="row justify-content-center">
-       <div className="col-lg-8">
-         <div className="timeline">
-          <div className="timeline-item" data-aos="fade-left">
-            <span className="timeline-dot"></span>
-            <span className="timeline-date">MAY 2026 – Ongoing</span>
-             <h4 className="mb-1">Software Engineer Full-time</h4>
-             <p className="text-info mb-2">Bug0 · Remote</p>
-             <p className="text-muted">
-              Developed E2E automation tests using JavaScript, Playwright & Passmark for client applications, with debugging and client collaboration.
-            </p>
-        </div>
-
-      <div className="row justify-content-center">
         <div className="col-lg-8">
           <div className="timeline">
+            <div className="timeline-item" data-aos="fade-left">
+              <span className="timeline-dot"></span>
+              <span className="timeline-date">MAY 2026 – Ongoing</span>
+              <h4 className="mb-1">Software Engineer Full-time</h4>
+              <p className="text-info mb-2">Bug0 · Remote</p>
+              <p className="text-muted">
+                Developed E2E automation tests using JavaScript, Playwright & Passmark for client applications, with debugging and client collaboration.
+              </p>
+            </div>
+
             <div className="timeline-item" data-aos="fade-left">
               <span className="timeline-dot"></span>
               <span className="timeline-date">FEB 2025 – APR 2025</span>
