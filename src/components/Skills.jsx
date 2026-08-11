@@ -57,11 +57,13 @@ const Skills = () => (
               <span className="tech-pill">MongoDB</span>
               <span className="tech-pill">MySQL</span>
               <span className="tech-pill">SQLite</span>
+              <span className="tech-pill">Playwright</span>
+              <span className="tech-pill">Passmark</span>              
               <span className="tech-pill">AWS Basics</span>
               <span className="tech-pill">Figma</span>
               <span className="tech-pill">Netlify</span>
               <span className="tech-pill">VS Code</span>
-              <span className="tech-pill">Microsoft Office</span>
+              <span className="tech-pill">Microsoft Office</span>             
             </div>
           </div>
         </div>
