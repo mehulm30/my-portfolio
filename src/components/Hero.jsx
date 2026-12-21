@@ -16,7 +16,7 @@ const Hero = () => {
             </p>
             <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
               <a href="#projects" className="btn btn-glow">View Projects</a>
-              <a href="https://drive.google.com/file/d/1WUJjUepM2_PY1fm_y33F_-k10vgBUJHO/view?usp=sharing" download className="download-btn">
+              <a href="https://drive.google.com/file/d/1I46GLb1jeruwFka5hjtBhA_11YVJuUl0/view?usp=sharing" download className="download-btn">
   Download CV 
   <i className="bi bi-download"></i>  
 </a>
