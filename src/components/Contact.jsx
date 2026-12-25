@@ -1,5 +1,5 @@
 import React from 'react';
-import { EMAIL, WHATSAPP } from '../data/contact';
+import { EMAIL } from '../data/contact';
 import { LINKS } from '../data/profile';
 import ContactForm from './ContactForm';
 
@@ -12,7 +12,6 @@ const emailHref = isMobile
 
 const ROWS = [
   { label: 'Email', hint: 'say hi', href: emailHref, icon: 'bi-envelope' },
-  { label: 'WhatsApp', hint: 'quick chat', href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi Mehul, I came across your portfolio.')}`, icon: 'bi-whatsapp' },
   { label: 'LinkedIn', hint: 'connect', href: LINKS.linkedin, icon: 'bi-linkedin' },
   { label: 'GitHub', hint: 'code', href: LINKS.github, icon: 'bi-github' },
   { label: 'Resume', hint: 'PDF', href: LINKS.resume, icon: 'bi-file-earmark-text' },
