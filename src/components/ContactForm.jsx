@@ -57,7 +57,7 @@ const ContactForm = ({ notify }) => {
       if (!data.success) throw new Error(data.message);
       setSentTo(form.name.trim().split(/\s+/)[0] || 'friend');
       setForm(EMPTY);
-      notify('Message sent. All tests passed. \u2705');
+      notify('Message sent \u2705');
     } catch {
       setError(true);
     } finally {
