@@ -18,7 +18,7 @@ export const GITHUB_USER = 'mehulm30';
 
 // Contact form: get a free access key at https://web3forms.com (enter your email, the key arrives by mail)
 // and paste it here. Until then, the form opens a pre-filled email instead of sending directly.
-export const CONTACT_FORM_KEY = '';
+export const CONTACT_FORM_KEY = '7ea8d0a2-cf58-4206-b9e2-6acb906fac74';
 
 export const EDUCATION = [
   {
