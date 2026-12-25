@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EMAIL } from '../data/contact';
 import { CONTACT_FORM_KEY } from '../data/profile';
 
@@ -19,6 +19,12 @@ const EMPTY = { name: '', email: '', message: '', botcheck: '' };
 const ContactForm = ({ notify }) => {
   const [form, setForm] = useState(EMPTY);
   const [sending, setSending] = useState(false);
+  const [sentTo, setSentTo] = useState(''); // first name of the sender once a message goes through
+  const [error, setError] = useState(false);
+  const doneRef = useRef(null);
+
+  // Move focus to the confirmation so screen-reader and keyboard users hear it.
+  useEffect(() => { if (sentTo) doneRef.current?.focus(); }, [sentTo]);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -33,6 +39,7 @@ const ContactForm = ({ notify }) => {
     }
 
     setSending(true);
+    setError(false);
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -48,14 +55,25 @@ const ContactForm = ({ notify }) => {
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
+      setSentTo(form.name.trim().split(/\s+/)[0] || 'friend');
       setForm(EMPTY);
       notify('Message sent. All tests passed. \u2705');
     } catch {
-      notify('That one failed. Try again, or use the email link.');
+      setError(true);
     } finally {
       setSending(false);
     }
   };
+
+  if (sentTo) {
+    return (
+      <div className="cf-done" ref={doneRef} tabIndex={-1} role="status">
+        <span className="cf-done-icon" aria-hidden="true"><i className="bi bi-check-lg"></i></span>
+        <h3>Delivered!</h3>
+        <p>No retries needed.</p>
+      </div>
+    );
+  }
 
   return (
     <form className="contact-form" onSubmit={submit}>
@@ -77,6 +95,12 @@ const ContactForm = ({ notify }) => {
       <button type="submit" className="btn btn-ink" disabled={sending}>
         {sending ? 'Sending…' : <>Send message <i className="bi bi-send" aria-hidden="true"></i></>}
       </button>
+      {error && (
+        <p className="cf-error" role="alert">
+          <i className="bi bi-exclamation-triangle" aria-hidden="true"></i> That one failed to send. Your message is still here, so try again,
+          or <a href={`mailto:${EMAIL}`}>email me directly</a>.
+        </p>
+      )}
     </form>
   );
 };
