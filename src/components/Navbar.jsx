@@ -43,7 +43,7 @@ const Navbar = ({ theme, onToggleTheme }) => {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nav container" aria-label="Main">
         <a href="#top" className="brand" aria-label="Mehul More, back to top" onClick={() => setOpen(false)}>
-          <span className="accent-text brand-tag" aria-hidden="true">&lt;</span>mehulm<span className="accent-text brand-tag" aria-hidden="true">/&gt;</span>
+          <span className="accent-text brand-tag" aria-hidden="true">&lt;</span>mehul.m<span className="accent-text brand-tag" aria-hidden="true">/&gt;</span>
         </a>
 
         <div className={`nav-links${open ? ' is-open' : ''}`} id="nav-links">

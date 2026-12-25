@@ -132,6 +132,21 @@ export const PROJECTS = [
   },
 ];
 
+// Pixel-art NFTs I made. Rename freely; set `link` on a piece or the collection to add marketplace buttons.
+export const NFT_COLLECTION = {
+  name: 'Pixel side quest',
+  link: '', // e.g. your OpenSea collection URL
+};
+
+export const NFTS = [
+  { name: 'Red Band', image: asset('/images/nft/nft-01.png'), bg: '#F21CA6' },
+  { name: 'Smoke Break', image: asset('/images/nft/nft-02.png'), bg: '#FF5500' },
+  { name: 'Dino Dev', image: asset('/images/nft/nft-03.png'), bg: '#FFE800' },
+  { name: '3D Vision', image: asset('/images/nft/nft-04.png'), bg: '#1CA8C2' },
+  { name: 'Afro Punk', image: asset('/images/nft/nft-05.png'), bg: '#1CA8C2' },
+  { name: 'Beanie Boss', image: asset('/images/nft/nft-06.jpg'), bg: '#C86BB4' },
+];
+
 export const PAPER = {
   title: 'Proactive Crowd Prediction and Anomaly Detection using YOLOv8 Algorithm',
   authors: ['Sanjana Iyer', 'Rutuja Patankar', 'Priyadharshini Madaswamy', 'Mehul More', 'Kalyani Salvi'],

@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Research from './components/Research';
+import SideQuest from './components/SideQuest';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -53,6 +54,7 @@ function App() {
         <Experience />
         <Projects />
         <Research notify={notify} />
+        <SideQuest />
         <Contact notify={notify} />
       </main>
       <Footer />
