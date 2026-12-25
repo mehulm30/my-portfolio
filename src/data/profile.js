@@ -2,14 +2,17 @@
 // Images: drop files into public/images/ using the paths below. Until a file exists,
 // the site shows a labelled placeholder instead.
 
+// Files in public/ are served under the site's base path: '' locally, '/my-portfolio' on GitHub Pages.
+const asset = (path) => `${process.env.PUBLIC_URL || ''}${path}`;
+
 export const LINKS = {
   github: 'https://github.com/mehulm30',
   githubRepos: 'https://github.com/mehulm30?tab=repositories',
   linkedin: 'https://www.linkedin.com/in/mehulm30/',
-  resume: '/resume/Mehul_More_Resume.pdf',
+  resume: asset('/resume/Mehul_More_Resume.pdf'),
 };
 
-export const PHOTO = '/images/profile.jpg'; // 4:5 portrait or a cut-out works best
+export const PHOTO = asset('/images/profile.jpg'); // 4:5 portrait or a cut-out works best
 
 export const GITHUB_USER = 'mehulm30';
 
@@ -104,28 +107,28 @@ export const PROJECTS = [
     desc: 'A marketplace platform connecting startups with verified sellers for essential business assets, with user authentication, product listings and a responsive UI.',
     stack: ['PHP', 'MySQL', 'Bootstrap'],
     code: 'https://github.com/mehulm30/BizNiche',
-    image: '/images/projects/bizniche.jpg', size: '1600 × 610',
+    image: asset('/images/projects/bizniche.jpg'), size: '1600 × 610',
   },
   {
     key: 'plates', name: 'Number Plate Scanner', badge: 'Computer vision',
     desc: 'Detects vehicle number plates with OpenCV and EasyOCR, then looks up vehicle details in SQLite, with PyQt5 and Streamlit interfaces for real-time scanning.',
     stack: ['Python', 'OpenCV', 'EasyOCR', 'SQLite', 'Streamlit'],
     code: 'https://github.com/mehulm30/Car-Number-Plate-Scanner',
-    image: '/images/projects/number-plate-scanner.jpg', size: '1200 × 675',
+    image: asset('/images/projects/number-plate-scanner.jpg'), size: '1200 × 675',
   },
   {
     key: 'traffic', name: 'Traffic Flow Prediction', badge: 'Machine learning',
     desc: 'Predicts traffic patterns and congestion trends from historical data to analyse peak hours and flow behaviour.',
     stack: ['Python', 'Machine learning', 'Data analysis'],
     code: 'https://github.com/mehulm30/TrafficPrediction-semIV',
-    image: '/images/projects/traffic-flow.jpg', size: '1200 × 675',
+    image: asset('/images/projects/traffic-flow.jpg'), size: '1200 × 675',
   },
   {
     key: 'clothaid', name: 'ClothAid v2', badge: 'Web',
     desc: 'A clothing platform with a clean, responsive UI, focused on easy browsing and clearly structured categories.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     code: 'https://github.com/mehulm30/Clothaidv2',
-    image: '/images/projects/clothaid.jpg', size: '1200 × 675',
+    image: asset('/images/projects/clothaid.jpg'), size: '1200 × 675',
   },
 ];
 
@@ -133,7 +136,7 @@ export const PAPER = {
   title: 'Proactive Crowd Prediction and Anomaly Detection using YOLOv8 Algorithm',
   authors: ['Sanjana Iyer', 'Rutuja Patankar', 'Priyadharshini Madaswamy', 'Mehul More', 'Kalyani Salvi'],
   affiliation: 'Department of Information Technology, SIES Graduate School of Technology, Mumbai',
-  pdf: '/research/crowd-prediction-yolov8.pdf', // put the PDF in public/research/
+  pdf: asset('/research/crowd-prediction-yolov8.pdf'), // put the PDF in public/research/
   venue: {
     short: 'ICT4SD 2026',
     name: '11th International Conference on Information and Communication Technology for Sustainable Development',
@@ -142,8 +145,8 @@ export const PAPER = {
     note: 'Selected for publication with Springer',
   },
   certificate: {
-    pdf: '/research/ict4sd-2026-certificate.pdf',
-    image: '/research/ict4sd-2026-certificate.jpg',
+    pdf: asset('/research/ict4sd-2026-certificate.pdf'),
+    image: asset('/research/ict4sd-2026-certificate.jpg'),
   },
   citation: 'S. Iyer, R. Patankar, P. Madaswamy, M. More, and K. Salvi, "Proactive Crowd Prediction and Anomaly Detection using YOLOv8 Algorithm," in Proc. 11th Int. Conf. on Information and Communication Technology for Sustainable Development (ICT4SD 2026), Goa, India, Jul. 2026.',
   pipeline: ['Surveillance video', 'YOLOv8 detection', 'Crowd count', 'Feature engineering', 'Anomaly + forecast', 'Alerts & dashboard'],
