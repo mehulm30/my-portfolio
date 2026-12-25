@@ -39,5 +39,19 @@ coverage/
 .next/
 out/
 
+# Deploy tool folders (Netlify / Vercel CLI)
+.netlify/
+.vercel/
+
+# Lint / test caches and reports
+.eslintcache
+playwright-report/
+test-results/
+blob-report/
+
+# Claude Code local settings
+.claude/settings.local.json
+
 # Misc
 *.pem
+*.swp

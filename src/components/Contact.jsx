@@ -1,82 +1,42 @@
-import React from "react";
+import React from 'react';
+import { EMAIL, WHATSAPP } from '../data/contact';
+import { LINKS } from '../data/profile';
+import ContactForm from './ContactForm';
 
-const Contact = () => {
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const subject = encodeURIComponent('Hello Mehul');
+const body = encodeURIComponent('Hi Mehul,\n');
+const emailHref = isMobile
+  ? `mailto:${EMAIL}?subject=${subject}&body=${body}`
+  : `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${subject}&body=${body}`;
 
-  return (
-    <section id="contact" className="py-5">
-      <div className="container py-5">
-        <div className="row justify-content-center">
-          <div className="col-lg-10">
-            <div className="glass-card text-center py-5 px-4">
+const ROWS = [
+  { label: 'Email', hint: 'say hi', href: emailHref, icon: 'bi-envelope' },
+  { label: 'WhatsApp', hint: 'quick chat', href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi Mehul, I came across your portfolio.')}`, icon: 'bi-whatsapp' },
+  { label: 'LinkedIn', hint: 'connect', href: LINKS.linkedin, icon: 'bi-linkedin' },
+  { label: 'GitHub', hint: 'code', href: LINKS.github, icon: 'bi-github' },
+  { label: 'Resume', hint: 'PDF', href: LINKS.resume, icon: 'bi-file-earmark-text' },
+];
 
-              <span className="section-subtitle text-uppercase">
-                Get In Touch
-              </span>
-
-              <h2 className="section-heading mt-2 mb-4">
-                Let's Work Together
-              </h2>
-
-              <p
-                className="text-muted mx-auto mb-5"
-                style={{ maxWidth: "520px" }}
-              >
-                I'm currently looking for internships and entry-level
-                opportunities in Software Engineering and Data Analytics.
-                Have a question or just want to say hi?
-              </p>
-
-              {/* Buttons */}
-              <div className="d-flex justify-content-center gap-4 flex-wrap">
-
-                {/* Email Me */}
-                <a
-                  href={
-                    isMobile
-                      ? "mailto:mehulmore2005@gmail.com?subject=Hello%20Mehul&body=Hi%20Mehul,%0D%0A"
-                      : "https://mail.google.com/mail/?view=cm&fs=1&to=mehulmore2005@gmail.com&su=Hello%20Mehul&body=Hi%20Mehul,%0D%0A"
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-btn"
-                >
-                  <i className="bi bi-envelope-fill"></i>
-                  <span>Email Me</span>
-                </a>
-
-                {/* WhatsApp Me */}
-                <a
-                  href="https://wa.me/919152551387?text=Hi%20Mehul,%20I%20came%20across%20your%20portfolio."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-btn"
-                >
-                  <i className="bi bi-whatsapp"></i>
-                  <span>WhatsApp Me</span>
-                </a>
-
-              </div>
-
-              {/* Social Icons */}
-              <div className="d-flex justify-content-center gap-4 mt-5">
-                <a href="https://www.linkedin.com/in/mehulm30/" className="text-reset fs-3">
-                  <i className="bi bi-linkedin"></i>
-                </a>
-                <a href="https://github.com/mehulm30" className="text-reset fs-3">
-                  <i className="bi bi-github"></i>
-                </a>
-                <a href="tel:+919152551387" className="text-reset fs-3">
-                  <i className="bi bi-telephone"></i>
-                </a>
-              </div>
-
-            </div>
-          </div>
-        </div>
+const Contact = ({ notify }) => (
+  <section id="contact" className="contact">
+    <div className="container contact-grid">
+      <div data-aos="fade-up">
+        <p className="eyebrow eyebrow-ink">CONTACT</p>
+        <h2 className="contact-title">Let's<br />talk.</h2>
+        <p className="contact-sub">Roles, projects, or a debate about the best test framework. I reply faster than a flaky test retries.</p>
+        <ContactForm notify={notify} />
       </div>
-    </section>
-  );
-};
+      <div className="contact-rows" data-aos="fade-up" data-aos-delay="100">
+        {ROWS.map((r) => (
+          <a key={r.label} href={r.href} target="_blank" rel="noopener noreferrer" className="contact-row">
+            <span><i className={`bi ${r.icon}`} aria-hidden="true"></i> {r.label}</span>
+            <span className="contact-hint">{r.hint} ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Contact;

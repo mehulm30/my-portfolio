@@ -1,70 +1,61 @@
 import React from 'react';
+import { EDUCATION, EXPERIENCE } from '../data/profile';
 
 const Experience = () => (
-
-  <section id="experience" className="py-5">
+  <section id="experience" className="section">
     <div className="container">
-      <div className="text-center mb-5" data-aos="fade-up">
-        <span className="section-subtitle">Career Path</span>
-        <h2 className="section-heading">Experience</h2>
-      </div>
-
-      <div className="row justify-content-center">
-        <div className="col-lg-8">
-          <div className="timeline">
-            <div className="timeline-item" data-aos="fade-left">
-              <span className="timeline-dot"></span>
-              <span className="timeline-date">MAY 2026 – Ongoing</span>
-              <h4 className="mb-1">Software Engineer Full-time</h4>
-              <p className="text-info mb-2">Bug0 · Remote</p>
-              <p className="text-muted">
-                Developed E2E automation tests using JavaScript, Playwright & Passmark for client applications, with debugging and client collaboration.
-              </p>
-            </div>
-
-            <div className="timeline-item" data-aos="fade-left">
-              <span className="timeline-dot"></span>
-              <span className="timeline-date">FEB 2025 – APR 2025</span>
-              <h4 className="mb-1">Website Developer Intern</h4>
-              <p className="text-info mb-2">EasyGoLife Web Solutions · Remote</p>
-              <p className="text-muted">
-                Converted Figma designs into responsive HTML/CSS/JS. Implemented smooth scrolling, UI interactions, and connected frontend forms to backend endpoints.
-              </p>
-            </div>
-
-            <div className="timeline-item" data-aos="fade-left" data-aos-delay="200">
-              <span className="timeline-dot"></span>
-              <span className="timeline-date">FEB 2024 – FEB 2025</span>
-              <h4 className="mb-1">Technical Coordinator</h4>
-              <p className="text-info mb-2">IETE Students' Chapter · SIES GST</p>
-              <p className="text-muted">
-                Led technical setups for workshops and events. Facilitated peer learning and coordinated between technical teams for smooth event execution.
-              </p>
-            </div>
-
-            <div className="timeline-item" data-aos="fade-left" data-aos-delay="100">
-              <span className="timeline-dot"></span>
-              <span className="timeline-date">AUG 2024 – DEC 2025</span>
-              <h4 className="mb-1">Internship Trainee</h4>
-              <p className="text-info mb-2">CodSoft · Remote</p>
-              <p className="text-muted">
-                Completed various web development tasks involving HTML, CSS, and JS logic. Collaborated with a remote team to deliver module-based projects.
-              </p>
-            </div>
-
-            <div className="timeline-item" data-aos="fade-left" data-aos-delay="200">
-              <span className="timeline-dot"></span>
-              <span className="timeline-date">FEB 2023 – MAR 2023</span>
-              <h4 className="mb-1">FIFA Event Head</h4>
-              <p className="text-info mb-2">SIES GST Students' Council · SIES GST</p>
-              <p className="text-muted">
-                Managed the FIFA event end-to-end, overseeing registrations, technical arrangements, and participant engagement to ensure a seamless experience.
-              </p>
-            </div>
-
-          </div>
+      <div className="section-head" data-aos="fade-up">
+        <div>
+          <p className="eyebrow">EXPERIENCE</p>
+          <h2 className="section-title">Where I've<br /><span className="accent-text">been useful.</span></h2>
         </div>
       </div>
+
+      <ol className="timeline">
+        {EXPERIENCE.map((j) => (
+          <li className="tl-item" key={j.role + j.org} data-aos="fade-up">
+            <div className="tl-meta">
+              <p className="tl-date">{j.date}</p>
+              <p className="tl-place">{j.place}</p>
+            </div>
+            <div className="tl-rail" aria-hidden="true">
+              <span className={`tl-dot${j.current ? ' is-current' : ''}`}></span>
+            </div>
+            <div className="tl-body">
+              <h3>{j.role} <span className="muted">@ {j.org}</span></h3>
+              <ul>
+                {j.points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+              <p className="mono-label tl-fun"><span className="accent-text">fun fact:</span> {j.fun}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="edu-head" id="education" data-aos="fade-up">
+        <p className="eyebrow">EDUCATION</p>
+        <h3 className="edu-title">Where I learned <span className="accent-text">the basics.</span></h3>
+      </div>
+      <ol className="timeline">
+        {EDUCATION.map((e) => (
+          <li className="tl-item" key={e.degree} data-aos="fade-up">
+            <div className="tl-meta">
+              <p className="tl-date">{e.date}</p>
+              <p className="tl-place">{e.place}</p>
+            </div>
+            <div className="tl-rail" aria-hidden="true">
+              <span className="tl-dot is-edu"><i className="bi bi-mortarboard-fill"></i></span>
+            </div>
+            <div className="tl-body">
+              <h3>{e.degree} <span className="muted">@ {e.school}</span></h3>
+              <ul>
+                {e.points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+              <p className="mono-label tl-fun"><span className="accent-text">fun fact:</span> {e.fun}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 );

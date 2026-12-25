@@ -1,110 +1,80 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
+import ThemeToggle from './ThemeToggle';
 
-const Navbar = ({ theme, setTheme }) => {
-  const navRef = useRef(null);
-  const underlineRef = useRef(null);
+const SECTIONS = [
+  ['about', 'About'],
+  ['stack', 'Stack'],
+  ['experience', 'Experience'],
+  ['work', 'Projects'],
+  ['research', 'Research'],
+  ['contact', 'Contact'],
+];
+
+const Navbar = ({ theme, onToggleTheme }) => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const nav = navRef.current;
-    const links = nav.querySelectorAll('.nav-link');
-    const underline = underlineRef.current;
-
-    function moveUnderline(el) {
-      const { offsetLeft, offsetWidth } = el;
-      underline.style.width = `${offsetWidth}px`;
-      underline.style.transform = `translateX(${offsetLeft}px)`;
-    }
-
-    links.forEach(link => {
-      link.addEventListener('click', (e) => {
-        links.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        if (window.innerWidth > 991) moveUnderline(link);
-        else underline.style.width = '0';
-      });
-    });
-
-    window.addEventListener('resize', () => {
-      const active = nav.querySelector('.nav-link.active');
-      if (window.innerWidth <= 991) {
-        underline.style.width = '0';
-      } else if (active) {
-        moveUnderline(active);
-      }
-    });
-
-    // init underline for default active link
-    const active = nav.querySelector('.nav-link.active');
-    if (active && window.innerWidth > 991) moveUnderline(active);
-
-    return () => {
-      // cleanup listeners to avoid leaks
-      links.forEach(link => link.replaceWith(link.cloneNode(true)));
-      window.removeEventListener('resize', () => {});
-    };
-  }, []);
-
-  // Navbar scroll behavior (scrolled class + hide on scroll)
-  useEffect(() => {
-    const navbar = document.querySelector('.navbar');
-    let lastScrollY = window.scrollY;
-    function onScroll() {
-      const currentY = window.scrollY;
-      if (currentY > 300) {
-        document.getElementById('backToTop')?.classList.add('active');
-        navbar.classList.add('scrolled');
-      } else {
-        document.getElementById('backToTop')?.classList.remove('active');
-        navbar.classList.remove('scrolled');
-      }
-
-      if (window.innerWidth > 991) {
-        if (currentY > lastScrollY && currentY > 120) {
-          navbar.classList.add('nav-hide');
-        } else {
-          navbar.classList.remove('nav-hide');
-        }
-      } else {
-        navbar.classList.remove('nav-hide');
-      }
-
-      lastScrollY = currentY;
-    }
-
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  function toggleTheme() {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  }
+  // Highlight the section currently on screen.
+  useEffect(() => {
+    const els = SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <nav id="mainNav" className="navbar navbar-expand-lg fixed-top">
-      <div className="container">
-        <a className="navbar-brand" href="#home">MEHUL MORE</a>
-        <button className="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span className="bi bi-list fs-2" style={{ color: 'var(--text-main)' }}></span>
-        </button>
-        <div className="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul ref={navRef} className="navbar-nav align-items-center">
-            <li className="nav-item"><a className="nav-link active" href="#home">Home</a></li>
-            <li className="nav-item"><a className="nav-link" href="#about">About</a></li>
-            <li className="nav-item"><a className="nav-link" href="#skills">Skills</a></li>
-            <li className="nav-item"><a className="nav-link" href="#experience">Experience</a></li>
-            <li className="nav-item"><a className="nav-link" href="#projects">Projects</a></li>
-            <li className="nav-item"><a className="nav-link" href="#contact">Contact</a></li>
-            <li className="nav-item ms-lg-3 mt-2 mt-lg-0">
-              <button className="theme-toggle" id="themeToggle" onClick={toggleTheme}>
-                <i className={theme === 'light' ? 'bi bi-sun-fill' : 'bi bi-moon-stars'}></i>
-                <span id="themeLabel">{theme === 'light' ? 'Light' : 'Dark'}</span>
-              </button>
-            </li>
-            <span ref={underlineRef} className="nav-underline" style={{ position: 'absolute' }} />
-          </ul>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <nav className="nav container" aria-label="Main">
+        <a href="#top" className="brand" aria-label="Mehul More, back to top" onClick={() => setOpen(false)}>
+          <span className="accent-text brand-tag" aria-hidden="true">&lt;</span>mehulm<span className="accent-text brand-tag" aria-hidden="true">/&gt;</span>
+        </a>
+
+        <div className={`nav-links${open ? ' is-open' : ''}`} id="nav-links">
+          {SECTIONS.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={active === id ? 'is-active' : ''}
+              aria-current={active === id ? 'true' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
         </div>
-      </div>
-    </nav>
+
+        <div className="nav-actions">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="nav-links"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <i className={`bi ${open ? 'bi-x-lg' : 'bi-list'}`} aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
   );
 };
 
